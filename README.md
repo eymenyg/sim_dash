@@ -42,8 +42,8 @@ Download `hyundai_dash_v1_ac_<date>.zip` and install it through Content Manager,
    ```
    pip install pyserial pyinstaller requests
    ```
-3. Navigate to the `scripts` folder and run:
+3. From the repo root, run the release script:
    ```
-   pyinstaller --onefile --windowed hdv1_gui.py
+   python scripts/create_release.py
    ```
-4. The built `hdv1_gui.exe` will be in the `dist` folder.
+4. The built `hdv1_gui.exe` and game ZIPs will be in the `release/` folder.
