@@ -18,7 +18,7 @@ def remap(x, in_min, in_max, out_min, out_max):
         return out_min
     return int((x - in_min) * (out_max - out_min) / (in_max - in_min))
 
-def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False):
+def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False, kmh_as_mph=False):
     """Main function to start BeamNG telemetry"""
     udp_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     udp_socket.bind((UDP_HOST, UDP_PORT))
@@ -61,6 +61,9 @@ def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False):
             if scale_rpm:
                 rpm = remap(rpm, 0, max_rpm, 0, cluster_max_rpm)
                 idle_rpm = remap(idle_rpm, 0, max_rpm, 0, cluster_max_rpm)
+
+            if kmh_as_mph:
+                speed = min(int(speed * 1.609), 255)
 
             packet = struct.pack(
                 "<BBHHbBBHHHHBBB",

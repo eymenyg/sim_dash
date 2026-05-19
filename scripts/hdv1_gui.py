@@ -69,10 +69,11 @@ def run_script():
 
     stop_script()  # stop previous script if any
 
-    # Disable dropdowns and toggle button
+    # Disable dropdowns and checkboxes
     game_menu.config(state="disabled")
     port_menu.config(state="disabled")
     scale_checkbox.config(state="disabled")
+    kmh_checkbox.config(state="disabled")
     start_button.config(text="Stop", command=stop_script)
 
     # Clear log
@@ -85,7 +86,13 @@ def run_script():
     def target():
         module = GAME_MODULES[game]
         try:
-            module.run(port, log_func=log, stop_event=stop_event, scale_rpm=scale_rpm_var.get())
+            module.run(
+                port,
+                log_func=log,
+                stop_event=stop_event,
+                scale_rpm=scale_rpm_var.get(),
+                kmh_as_mph=kmh_as_mph_var.get()
+            )
         except Exception as e:
             log(f"Error: {e}")
 
@@ -106,6 +113,7 @@ def stop_script():
     game_menu.config(state="readonly")
     port_menu.config(state="readonly")
     scale_checkbox.config(state="normal")
+    kmh_checkbox.config(state="normal")
     start_button.config(text="Start", command=run_script)
     status_label.config(text="No script running", fg="gray")
 
@@ -123,13 +131,13 @@ def refresh_ports(event=None):
 # =========================
 root = tk.Tk()
 root.title("Hyundai Dash V1 Launcher")
-root.geometry("360x300")
+root.geometry("360x320")
 root.resizable(False, False)
 
 game_var = tk.StringVar()
 port_var = tk.StringVar()
-
 scale_rpm_var = tk.BooleanVar(value=False)
+kmh_as_mph_var = tk.BooleanVar(value=False)
 
 # Widgets
 tk.Label(root, text="Select Game").pack(pady=(10, 5))
@@ -155,7 +163,14 @@ scale_checkbox = tk.Checkbutton(
     text="Scale RPM",
     variable=scale_rpm_var
 )
-scale_checkbox.pack(pady=(5, 5))
+scale_checkbox.pack(pady=(5, 0))
+
+kmh_checkbox = tk.Checkbutton(
+    root,
+    text="Show km/h as MPH",
+    variable=kmh_as_mph_var
+)
+kmh_checkbox.pack(pady=(0, 5))
 
 start_button = tk.Button(
     root,

@@ -18,7 +18,7 @@ def remap(x, in_min, in_max, out_min, out_max):
         return out_min
     return int((x - in_min) * (out_max - out_min) / (in_max - in_min))
 
-def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False):
+def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False, kmh_as_mph=False):
     """Main function to start ATS/ETS2 telemetry"""
     ser = serial.Serial(COM_PORT, BAUD_RATE, timeout=0.1)  # short timeout for quick exit
 
@@ -45,6 +45,9 @@ def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False):
             if scale_rpm:
                 rpm = remap(rpm, 0, t["engineRpmMax"], 0, cluster_max_rpm)
                 idle_rpm = remap(idle_rpm, 0, t["engineRpmMax"], 0, cluster_max_rpm)
+
+            if kmh_as_mph:
+                speed = min(int(speed * 1.609), 255)
             water = abs(int(t["waterTemperature"]))
 
             dg = t["displayedGear"]
