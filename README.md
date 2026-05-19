@@ -30,7 +30,7 @@ Download `hyundai_dash_v1_ac_<date>.zip` and install it through Content Manager,
 
 ## 3. Run the software
 
-1. Download **hdv1_gui.exe** from the [Releases](../../releases/latest) page.
+1. Download `hdv1_gui_<date>.exe` from the [Releases](../../releases/latest) page.
 2. Run it, select your game and COM port, then click **Start**.
 
 ---

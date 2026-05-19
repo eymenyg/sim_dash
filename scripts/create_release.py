@@ -52,8 +52,9 @@ def build_exe():
         sys.exit(1)
 
     exe_name = GUI_SCRIPT.replace(".py", ".exe")
+    exe_name_dated = GUI_SCRIPT.replace(".py", f"_{DATE}.exe")
     src = os.path.join(DIST_DIR, exe_name)
-    dst = os.path.join(RELEASE_DIR, exe_name)
+    dst = os.path.join(RELEASE_DIR, exe_name_dated)
 
     if not os.path.exists(src):
         print(f"ERROR: Expected exe not found at '{src}'")
