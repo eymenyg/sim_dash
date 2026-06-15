@@ -30,7 +30,7 @@ last_lines = []
 # =========================
 def get_com_ports():
     ports = serial.tools.list_ports.comports()
-    return [p.device for p in ports]
+    return [p.device for p in ports if p.device != "COM1"]
 
 def log(message):
     """Add a new line to the GUI log"""
