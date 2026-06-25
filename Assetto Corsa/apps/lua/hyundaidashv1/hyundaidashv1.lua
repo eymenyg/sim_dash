@@ -49,8 +49,12 @@ function script.update(dt)
     local coolantTemp = math.abs(math.floor(car.waterTemperature)) or 90
     local idleRpm = math.abs(math.floor(car.rpmMinimum)) or 0
     local maxRpm = math.abs(math.floor(car.rpmLimiter)) or 8000
-    local fuelCapacity = math.floor((car.maxFuel or 0) * 100)
-    local fuelVolume = math.floor((car.fuel or 0) * 100)
+
+    local rawFuelCap = car.maxFuel or 0
+    local rawFuelVol = car.fuel or 0
+    local scale = math.min(1, 655 / math.max(rawFuelCap, 1))
+    local fuelCapacity = math.floor(rawFuelCap * scale * 100)
+    local fuelVolume = math.floor(rawFuelVol * scale * 100)
 
     local oilPres = math.floor(car.oilPressure or 0)
     local oilTemp = math.floor(car.oilTemperature or 0)

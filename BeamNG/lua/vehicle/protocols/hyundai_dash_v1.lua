@@ -61,6 +61,10 @@ local function fillStruct(o, dtSim)
 
   local mps_to_kmh = 3.6
 
+  local rawFuelCap = electrics.values.fuelCapacity or 0
+  local rawFuelVol = electrics.values.fuelVolume or 0
+  local scale = math.min(1, 655 / math.max(rawFuelCap, 1))
+
   o.ignition = electrics.values.ignitionLevel or 0
   o.speed = math.max(math.floor((electrics.values.wheelspeed or 0) * mps_to_kmh + 0.5), 0)
   o.rpm = math.max(math.floor(electrics.values.rpmTacho or 0), 0)
@@ -69,8 +73,8 @@ local function fillStruct(o, dtSim)
   o.engTemp = math.max(math.floor(electrics.values.watertemp or 0), 0)
   o.idleRPM = electrics.values.idlerpm or 0
   o.maxRPM = electrics.values.maxrpm or cluster_max_rpm
-  o.fuelCapacity = math.floor((electrics.values.fuelCapacity or 0)*100) or 0 -- e.g 60, send 6000
-  o.fuelVolume = math.floor((electrics.values.fuelVolume or 0)*100) or 0 -- e.g 54.2538, send 5425
+  o.fuelCapacity = math.floor(rawFuelCap * scale * 100)
+  o.fuelVolume = math.floor(rawFuelVol * scale * 100)
   o.throttle = math.floor((electrics.values.throttle or 0)*100) or 0
   o.clutch = math.floor((electrics.values.clutch or 0)*100) or 0
 

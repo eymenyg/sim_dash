@@ -73,8 +73,11 @@ def run(COM_PORT, log_func=print, stop_event=None, scale_rpm=False, kmh_as_mph=F
             lights |= 512 if t["cruiseControlOn"] else 0
             lights |= 1024 if t["motorBrakeOn"] or t["retarderBrake"] > 0 else 0
 
-            fuel_cap = int(t["fuelCapacity"])
-            fuel_vol = int(t["fuel"])
+            raw_fuel_cap = t["fuelCapacity"]
+            raw_fuel_vol = t["fuel"]
+            scale = min(1, 655 / max(raw_fuel_cap, 1))
+            fuel_cap = int(raw_fuel_cap * scale * 100)
+            fuel_vol = int(raw_fuel_vol * scale * 100)
             throttle = int(t["gameThrottle"]*100)
             clutch = int(t["gameClutch"]*100)
 
