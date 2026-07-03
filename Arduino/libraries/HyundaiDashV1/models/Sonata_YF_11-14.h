@@ -24,5 +24,5 @@ HyundaiDashV1 cluster(
     // calibEctValues - calibrated ECT values
     calibEctValues,
     //hasBodyCAN, enableTurnSignalSound, maxSpeed, needleSweep
-    true, true, 260, true
+    true, true, 260, false
 );
